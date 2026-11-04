@@ -426,6 +426,18 @@
   }
   .metric-d { font-size: 11px; color: var(--muted); line-height: 1.4; }
 
+  .lab-heading { margin: 80px 0 28px; }
+  .lab-heading h3 { font-family: 'Syne', sans-serif; font-size: clamp(28px, 3vw, 40px); margin: 10px 0; }
+  .lab-heading p:last-child { color: var(--muted); line-height: 1.6; max-width: 680px; }
+  .lab-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .lab-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 4px; padding: 30px; display: flex; flex-direction: column; min-height: 280px; }
+  .lab-card:hover { background: var(--bg3); }
+  .lab-type { font: 500 10px 'JetBrains Mono', monospace; letter-spacing: .16em; color: var(--cyan); text-transform: uppercase; }
+  .lab-card h4 { font: 700 21px 'Syne', sans-serif; margin: 15px 0 12px; }
+  .lab-card p { color: var(--muted); font-size: 13px; line-height: 1.65; margin-bottom: 20px; }
+  .lab-card .proj-tags { margin: auto 0 18px; }
+  .lab-card .proj-cta { margin-top: auto; }
+
   /* ─── SKILLS ─── */
   .skills-grid {
     display: grid;
@@ -685,6 +697,7 @@
     .section { padding: 80px 24px; }
     .project-item { grid-template-columns: 1fr; padding: 32px 24px; gap: 24px; }
     .proj-num { display: none; }
+    .lab-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .skills-grid { grid-template-columns: 1fr; }
     .about-grid { grid-template-columns: 1fr; gap: 40px; }
     footer { padding: 24px; flex-direction: column; gap: 8px; }
@@ -692,6 +705,7 @@
     .contact-links { flex-direction: column; align-items: center; }
     #contact-section { padding: 80px 24px; }
   }
+  @media (max-width: 600px) { .lab-grid { grid-template-columns: 1fr; } }
 
   /* ─── GLITCH ─── */
   .glitch {
@@ -765,6 +779,9 @@
       <span class="pill">UI/UX</span>
       <span class="pill">Brand Strategy</span>
       <span class="pill">Digital Marketing</span>
+      <span class="pill">QA Testing</span>
+      <span class="pill">Business Analysis</span>
+      <span class="pill">Data Analysis</span>
     </div>
     <div class="hero-btns">
       <a href="#work" class="btn-primary">View Work →</a>
@@ -774,7 +791,7 @@
 
   <div class="hero-stats">
     <div class="stat">
-      <div class="stat-n">8</div>
+      <div class="stat-n">14</div>
       <div class="stat-l">Projects & Case Studies</div>
     </div>
     <div class="stat">
@@ -811,7 +828,7 @@
         <h3 class="proj-title-main">Payment Reconciliation Lab</h3>
         <p class="proj-sub">A local FinTech dashboard that compares orders, captured payments, refunds and settlements, then explains exceptions for review.</p>
         <div class="proj-tags"><span class="ptag">FinTech</span><span class="ptag">Node.js</span><span class="ptag">SQLite</span><span class="ptag">Webhooks</span></div>
-        <span class="proj-cta">Local demo · Code available on request</span>
+        <a href="https://github.com/parshvasanghavi2005/portfolio/tree/main/projects/apps/payment-reconciliation" target="_blank" rel="noopener noreferrer" class="proj-cta">View source →</a>
       </div>
       <div class="proj-right-col">
         <p class="proj-problem-label">How it works</p>
@@ -831,7 +848,7 @@
         <h3 class="proj-title-main">ShipBoard Issue Tracker</h3>
         <p class="proj-sub">A full-stack workspace for teams to organize issues, assign ownership, move work through review and inspect activity history.</p>
         <div class="proj-tags"><span class="ptag">Software</span><span class="ptag">Node.js</span><span class="ptag">SQLite</span><span class="ptag">API Testing</span></div>
-        <span class="proj-cta">Local demo · Code available on request</span>
+        <a href="https://github.com/parshvasanghavi2005/portfolio/tree/main/projects/apps/shipboard" target="_blank" rel="noopener noreferrer" class="proj-cta">View source →</a>
       </div>
       <div class="proj-right-col">
         <p class="proj-problem-label">How it works</p>
@@ -990,6 +1007,49 @@
     </div>
 
   </div>
+  <div class="lab-heading reveal">
+    <p class="section-label">QA · BA · Data Analysis</p>
+    <h3>Six more ways I solve problems.</h3>
+    <p>Reproducible test suites, structured requirements, and data analyses. These are portfolio exercises using local apps or clearly marked synthetic data.</p>
+  </div>
+  <div class="lab-grid">
+    <article class="lab-card reveal">
+      <span class="lab-type">QA / Automation 01</span><h4>Issue Tracker API Regression</h4>
+      <p>Tests authentication, viewer restrictions, workflow transitions, stale-write conflicts, search and audit history against an isolated ShipBoard database.</p>
+      <div class="proj-tags"><span class="ptag">Node.js Tests</span><span class="ptag">API</span><span class="ptag">RBAC</span></div>
+      <a class="proj-cta" href="https://github.com/parshvasanghavi2005/portfolio/tree/main/projects/qa-issue-tracker" target="_blank" rel="noopener noreferrer">View test suite →</a>
+    </article>
+    <article class="lab-card reveal">
+      <span class="lab-type">QA / FinTech 02</span><h4>Payment Reconciliation QA</h4>
+      <p>Checks mismatch diagnosis, rollback-safe previews, invalid webhook signatures, event replay, and settlement updates with an in-memory test database.</p>
+      <div class="proj-tags"><span class="ptag">API Tests</span><span class="ptag">HMAC</span><span class="ptag">SQLite</span></div>
+      <a class="proj-cta" href="https://github.com/parshvasanghavi2005/portfolio/tree/main/projects/qa-payment-reconciliation" target="_blank" rel="noopener noreferrer">View test suite →</a>
+    </article>
+    <article class="lab-card reveal">
+      <span class="lab-type">Business Analysis 01</span><h4>Payment Operations Workflow</h4>
+      <p>Maps the exception-review process from signed payment events through triage, investigation and escalation, with stakeholder needs, business rules and UAT cases.</p>
+      <div class="proj-tags"><span class="ptag">FinTech</span><span class="ptag">Requirements</span><span class="ptag">UAT</span></div>
+      <a class="proj-cta" href="https://github.com/parshvasanghavi2005/portfolio/tree/main/projects/ba-payment-operations" target="_blank" rel="noopener noreferrer">View case study →</a>
+    </article>
+    <article class="lab-card reveal">
+      <span class="lab-type">Business Analysis 02</span><h4>Fleet Dispatch Requirements</h4>
+      <p>Defines dispatcher, fleet, safety and finance needs; models assignment checks; and prioritizes a delivery backlog with measurable acceptance criteria.</p>
+      <div class="proj-tags"><span class="ptag">Process Mapping</span><span class="ptag">Backlog</span><span class="ptag">UAT</span></div>
+      <a class="proj-cta" href="https://github.com/parshvasanghavi2005/portfolio/tree/main/projects/ba-fleet-dispatch" target="_blank" rel="noopener noreferrer">View case study →</a>
+    </article>
+    <article class="lab-card reveal">
+      <span class="lab-type">Data Analysis 01</span><h4>Payment Exception Analysis</h4>
+      <p>Uses Python to group 80 synthetic payment cases by reason and merchant, calculate amounts to investigate, and identify aging cases for review.</p>
+      <div class="proj-tags"><span class="ptag">Python</span><span class="ptag">FinTech</span><span class="ptag">Reporting</span></div>
+      <a class="proj-cta" href="https://github.com/parshvasanghavi2005/portfolio/tree/main/projects/da-payment-exceptions" target="_blank" rel="noopener noreferrer">View data & report →</a>
+    </article>
+    <article class="lab-card reveal">
+      <span class="lab-type">Data Analysis 02</span><h4>Digital Growth Funnel Analysis</h4>
+      <p>Compares 12 weeks of synthetic Search, Social, Email and Influencer data using CTR, lead rate, conversion rate, CAC and ROAS.</p>
+      <div class="proj-tags"><span class="ptag">Python</span><span class="ptag">Marketing</span><span class="ptag">Finance</span></div>
+      <a class="proj-cta" href="https://github.com/parshvasanghavi2005/portfolio/tree/main/projects/da-growth-funnel" target="_blank" rel="noopener noreferrer">View data & report →</a>
+    </article>
+  </div>
 </div>
 
 <hr class="divider">
@@ -1084,7 +1144,7 @@
   <div class="about-grid">
     <div>
       <p class="about-text reveal">
-        I'm a <strong>B.Tech CSE student at Nirma University</strong> interested in software, FinTech and digital growth. My projects range from payment reconciliation and issue tracking to fleet dashboards and marketing strategy.
+        I'm a <strong>B.Tech CSE student at Nirma University</strong> interested in software, FinTech and digital growth. My projects span application development, QA testing, business requirements, data analysis, fleet dashboards and marketing strategy.
       </p>
       <p class="about-text reveal">
         I enjoy connecting technical implementation with business context: building interfaces and APIs, analyzing data, and turning research into clear product or campaign decisions.

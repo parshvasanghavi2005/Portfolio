@@ -1,0 +1,34 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createHmac } from 'node:crypto';
+import { createApp } from '../apps/payment-reconciliation/src/server.js';
+
+test('Payments QA: mismatch diagnosis, preview isolation and webhook replay', async t => {
+  const secret = 'qa-secret';
+  const app = createApp({ dbPath: ':memory:', secret });
+  await new Promise(resolve => app.server.listen(0, '127.0.0.1', resolve));
+  t.after(() => { app.server.close(); app.db.close(); });
+  const base = `http://127.0.0.1:${app.server.address().port}`;
+  const get = async path => (await (await fetch(base + path)).json());
+  const post = async (path, data) => { const response = await fetch(base + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) }); return { status: response.status, body: await response.json() }; };
+  const initial = await get('/api/dashboard');
+  assert.equal(initial.summary.orders, 6);
+  assert.equal(initial.summary.matched, 2);
+  assert.equal(initial.summary.exceptions, 4);
+  assert.equal(initial.rows.find(x => x.orderId === 'ord_104').status, 'DUPLICATE_PAYMENT');
+  const preview = await post('/api/demo/preview-settlement', { orderId: 'ord_106' });
+  assert.equal(preview.status, 200);
+  assert.equal(preview.body.after.status, 'MATCHED');
+  assert.equal((await get('/api/dashboard')).summary.exceptions, 4, 'preview must roll back');
+  assert.equal((await post('/api/demo/preview-settlement', { orderId: 'ord_104' })).status, 400, 'duplicate capture cannot be previewed as a simple payout');
+  const event = { id: 'evt_qa_102', type: 'settlement.paid', data: { id: 'set_qa_102', paymentId: 'pay_102', amountPaise: 90000 } };
+  const raw = JSON.stringify(event);
+  const send = signature => fetch(base + '/api/webhooks/payment', { method: 'POST', headers: { 'x-demo-signature': signature }, body: raw });
+  assert.equal((await send('sha256=invalid')).status, 401);
+  const signature = `sha256=${createHmac('sha256', secret).update(raw).digest('hex')}`;
+  assert.deepEqual(await (await send(signature)).json(), { replayed: false });
+  assert.deepEqual(await (await send(signature)).json(), { replayed: true });
+  const final = await get('/api/dashboard');
+  assert.equal(final.summary.exceptions, 3);
+  assert.equal(final.rows.find(x => x.orderId === 'ord_102').status, 'MATCHED');
+});
