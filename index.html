@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Parshva Sanghavi — Digital Marketer</title>
+<title>Parshva Sanghavi — Software, FinTech & Digital Marketing</title>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
@@ -429,7 +429,7 @@
   /* ─── SKILLS ─── */
   .skills-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 3px;
   }
   .skill-card {
@@ -738,7 +738,7 @@
 
 <!-- NAV -->
 <nav>
-  <a href="#" class="nav-logo">PS⁴</a>
+  <a href="#hero" class="nav-logo">PS⁴</a>
   <ul class="nav-links">
     <li><a href="#work">Work</a></li>
     <li><a href="#skills">Skills</a></li>
@@ -752,20 +752,19 @@
   <canvas id="hero-canvas"></canvas>
 
   <div class="hero-content">
-    <p class="hero-tag">Digital Marketer · CSE @ Nirma University</p>
+    <p class="hero-tag">Software · FinTech · Digital Marketing · CSE @ Nirma University</p>
     <h1 class="hero-name">
       <span class="line glitch" data-text="Parshva">Parshva</span>
       <span class="line"><span class="accent glitch" data-text="Sanghavi">Sanghavi</span></span>
     </h1>
-    <p class="hero-desc">Building data-backed marketing systems at the intersection of technology and brand strategy. Strategy-first, execution-ready, results-obsessed.</p>
+    <p class="hero-desc">I build software products and use data to solve business problems, from payment reconciliation and fleet operations to digital growth strategy.</p>
     <div class="hero-pills">
-      <span class="pill">SEO</span>
-      <span class="pill">Performance Marketing</span>
-      <span class="pill">Content Strategy</span>
-      <span class="pill">Tableau</span>
-      <span class="pill">Google Ads</span>
+      <span class="pill">React & TypeScript</span>
+      <span class="pill">Node.js & SQL</span>
+      <span class="pill">Payments Analytics</span>
       <span class="pill">UI/UX</span>
-      <span class="pill">SQL</span>
+      <span class="pill">Brand Strategy</span>
+      <span class="pill">Digital Marketing</span>
     </div>
     <div class="hero-btns">
       <a href="#work" class="btn-primary">View Work →</a>
@@ -775,15 +774,15 @@
 
   <div class="hero-stats">
     <div class="stat">
-      <div class="stat-n">4</div>
-      <div class="stat-l">Case Studies</div>
+      <div class="stat-n">8</div>
+      <div class="stat-l">Projects & Case Studies</div>
     </div>
     <div class="stat">
-      <div class="stat-n">8.67</div>
+      <div class="stat-n">8.64</div>
       <div class="stat-l">GPA</div>
     </div>
     <div class="stat">
-      <div class="stat-n">97.5</div>
+      <div class="stat-n">97.49</div>
       <div class="stat-l">JEE Percentile</div>
     </div>
   </div>
@@ -800,14 +799,95 @@
 <div class="section" id="work">
   <div class="reveal">
     <p class="section-label">01 — Selected Work</p>
-    <h2 class="section-title">Case Studies<br>that ship.</h2>
+    <h2 class="section-title">Projects across<br>code & strategy.</h2>
   </div>
 
   <div class="projects-list">
 
+    <!-- SOFTWARE / FINTECH -->
+    <div class="project-item reveal">
+      <div class="proj-num">01 / 08</div>
+      <div class="proj-left-col">
+        <h3 class="proj-title-main">Payment Reconciliation Lab</h3>
+        <p class="proj-sub">A local FinTech dashboard that compares orders, captured payments, refunds and settlements, then explains exceptions for review.</p>
+        <div class="proj-tags"><span class="ptag">FinTech</span><span class="ptag">Node.js</span><span class="ptag">SQLite</span><span class="ptag">Webhooks</span></div>
+        <span class="proj-cta">Local demo · Code available on request</span>
+      </div>
+      <div class="proj-right-col">
+        <p class="proj-problem-label">How it works</p>
+        <p class="proj-problem-text">The reconciliation engine stores money as integer paise in SQLite, compares each order with its captures, refunds and payouts, and flags missing, duplicate or mismatched transactions. A savepoint-based preview shows how a settlement would change the results without saving it.</p>
+        <div class="metrics-grid">
+          <div class="metric"><div class="metric-v">6</div><div class="metric-d">Synthetic merchant scenarios</div></div>
+          <div class="metric"><div class="metric-v">HMAC</div><div class="metric-d">Signed, replay-safe webhook events</div></div>
+          <div class="metric"><div class="metric-v">SQL</div><div class="metric-d">Transaction-backed settlement previews</div></div>
+          <div class="metric"><div class="metric-v">Tests</div><div class="metric-d">Refund and payout edge cases</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-item reveal">
+      <div class="proj-num">02 / 08</div>
+      <div class="proj-left-col">
+        <h3 class="proj-title-main">ShipBoard Issue Tracker</h3>
+        <p class="proj-sub">A full-stack workspace for teams to organize issues, assign ownership, move work through review and inspect activity history.</p>
+        <div class="proj-tags"><span class="ptag">Software</span><span class="ptag">Node.js</span><span class="ptag">SQLite</span><span class="ptag">API Testing</span></div>
+        <span class="proj-cta">Local demo · Code available on request</span>
+      </div>
+      <div class="proj-right-col">
+        <p class="proj-problem-label">How it works</p>
+        <p class="proj-problem-text">A Node.js API stores projects, members, issues and comments in SQLite. Owner, editor and viewer roles control access; version checks reject stale updates; and transactional activity records make changes traceable. The browser board supports search, filters and status analytics.</p>
+        <div class="metrics-grid">
+          <div class="metric"><div class="metric-v">3 roles</div><div class="metric-d">Owner, editor and viewer access</div></div>
+          <div class="metric"><div class="metric-v">4 stages</div><div class="metric-d">Backlog to completed workflow</div></div>
+          <div class="metric"><div class="metric-v">Audit</div><div class="metric-d">Transaction-backed activity history</div></div>
+          <div class="metric"><div class="metric-v">Tests</div><div class="metric-d">Auth, permissions and workflow APIs</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-item reveal">
+      <div class="proj-num">03 / 08</div>
+      <div class="proj-left-col">
+        <h3 class="proj-title-main">TransitOps Fleet Dashboard</h3>
+        <p class="proj-sub">A fleet operations interface covering vehicles, drivers, trips, maintenance and fuel records with role-aware views.</p>
+        <div class="proj-tags"><span class="ptag">React</span><span class="ptag">TypeScript</span><span class="ptag">Recharts</span><span class="ptag">UI/UX</span></div>
+        <a href="https://github.com/parshvasanghavi2005/TransiptOPS.git" target="_blank" rel="noopener noreferrer" class="proj-cta">View source →</a>
+      </div>
+      <div class="proj-right-col">
+        <p class="proj-problem-label">How it works</p>
+        <p class="proj-problem-text">Responsive React and TypeScript screens bring fleet records into one dashboard. KPI cards and Recharts visualizations show vehicle utilization and trip activity, while searchable tables, filters and CSV export help users inspect operational data.</p>
+        <div class="metrics-grid">
+          <div class="metric"><div class="metric-v">5 areas</div><div class="metric-d">Vehicles, drivers, trips, maintenance, fuel</div></div>
+          <div class="metric"><div class="metric-v">KPI</div><div class="metric-d">Fleet utilization and activity views</div></div>
+          <div class="metric"><div class="metric-v">CSV</div><div class="metric-d">Exportable operational tables</div></div>
+          <div class="metric"><div class="metric-v">Roles</div><div class="metric-d">Navigation tailored to user roles</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-item reveal">
+      <div class="proj-num">04 / 08</div>
+      <div class="proj-left-col">
+        <h3 class="proj-title-main">Healthcare Billing Dashboard</h3>
+        <p class="proj-sub">Frontend and UI/UX work from my DOC RCM Experts internship, turning billing dashboard designs into responsive screens.</p>
+        <div class="proj-tags"><span class="ptag">React</span><span class="ptag">TypeScript</span><span class="ptag">Figma</span><span class="ptag">Tailwind CSS</span></div>
+        <span class="proj-cta">Internship project · Frontend contribution</span>
+      </div>
+      <div class="proj-right-col">
+        <p class="proj-problem-label">My contribution</p>
+        <p class="proj-problem-text">I designed the dashboard UI in Figma and built the frontend with React, TypeScript and Tailwind CSS. Reusable components and responsive layouts make billing information consistent across screens. My work was on the UI and frontend.</p>
+        <div class="metrics-grid">
+          <div class="metric"><div class="metric-v">Figma</div><div class="metric-d">Dashboard screen design</div></div>
+          <div class="metric"><div class="metric-v">React</div><div class="metric-d">Reusable frontend components</div></div>
+          <div class="metric"><div class="metric-v">TS</div><div class="metric-d">Typed interface implementation</div></div>
+          <div class="metric"><div class="metric-v">UI</div><div class="metric-d">Responsive billing views</div></div>
+        </div>
+      </div>
+    </div>
+
     <!-- P1 -->
     <div class="project-item reveal">
-      <div class="proj-num">01 / 04</div>
+      <div class="proj-num">05 / 08</div>
       <div class="proj-left-col">
         <h3 class="proj-title-main">Himalaya Men Digital Relaunch</h3>
         <p class="proj-sub">Full-funnel digital strategy for India's ₹19,000 Cr men's grooming market — from positioning gap to Gen Z conversion engine.</p>
@@ -817,7 +897,7 @@
           <span class="ptag">Performance Funnel</span>
           <span class="ptag">Influencer Strategy</span>
         </div>
-        <a href="#" class="proj-cta">View Case Study →</a>
+        <a href="https://docs.google.com/presentation/d/1vMbQ1VjEo6bXf7VfWPpJeILFOjTbuNWV/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="proj-cta">View strategy deck →</a>
       </div>
       <div class="proj-right-col">
         <p class="proj-problem-label">The Problem</p>
@@ -833,7 +913,7 @@
 
     <!-- P2 -->
     <div class="project-item reveal">
-      <div class="proj-num">02 / 04</div>
+      <div class="proj-num">06 / 08</div>
       <div class="proj-left-col">
         <h3 class="proj-title-main">KitKat Performance Marketing</h3>
         <p class="proj-sub">Google Performance Max + Meta Ads campaign for KitKat Protein variant launch with full A/B testing framework.</p>
@@ -843,7 +923,7 @@
           <span class="ptag">A/B Testing</span>
           <span class="ptag">Dashboard Design</span>
         </div>
-        <a href="#" class="proj-cta">View Case Study →</a>
+        <span class="proj-cta">Campaign concept</span>
       </div>
       <div class="proj-right-col">
         <p class="proj-problem-label">The Problem</p>
@@ -859,7 +939,7 @@
 
     <!-- P3 -->
     <div class="project-item reveal">
-      <div class="proj-num">03 / 04</div>
+      <div class="proj-num">07 / 08</div>
       <div class="proj-left-col">
         <h3 class="proj-title-main">Ritumbhara Resort SEO & Growth</h3>
         <p class="proj-sub">Organic growth strategy for a luxury hospitality brand in Jaipur's wedding &amp; staycation market — zero to discoverable.</p>
@@ -869,7 +949,7 @@
           <span class="ptag">Social Media</span>
           <span class="ptag">Organic Growth</span>
         </div>
-        <a href="#" class="proj-cta">View Case Study →</a>
+        <span class="proj-cta">Growth strategy concept</span>
       </div>
       <div class="proj-right-col">
         <p class="proj-problem-label">The Problem</p>
@@ -885,7 +965,7 @@
 
     <!-- P4 -->
     <div class="project-item reveal">
-      <div class="proj-num">04 / 04</div>
+      <div class="proj-num">08 / 08</div>
       <div class="proj-left-col">
         <h3 class="proj-title-main">EPFO Portal UI/UX Redesign</h3>
         <p class="proj-sub">Redesigning a high-traffic government portal serving crores of Indian workers — from confusing maze to intuitive experience.</p>
@@ -895,7 +975,7 @@
           <span class="ptag">Wireframing</span>
           <span class="ptag">User Personas</span>
         </div>
-        <a href="#" class="proj-cta">View Case Study →</a>
+        <span class="proj-cta">UI/UX concept</span>
       </div>
       <div class="proj-right-col">
         <p class="proj-problem-label">The Problem</p>
@@ -922,6 +1002,28 @@
   </div>
   <div class="skills-grid">
     <div class="skill-card reveal">
+      <span class="skill-icon">💻</span>
+      <h3 class="skill-name">Software Development</h3>
+      <div class="skill-items">
+        <div class="skill-item">JavaScript & TypeScript</div>
+        <div class="skill-item">React & Responsive UI</div>
+        <div class="skill-item">Node.js & REST APIs</div>
+        <div class="skill-item">SQLite & SQL</div>
+        <div class="skill-item">Git & API Testing</div>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-icon">💳</span>
+      <h3 class="skill-name">FinTech & Analytics</h3>
+      <div class="skill-items">
+        <div class="skill-item">Payment Reconciliation</div>
+        <div class="skill-item">Refund & Settlement Analysis</div>
+        <div class="skill-item">Exception Triage</div>
+        <div class="skill-item">Dashboard Design</div>
+        <div class="skill-item">Data-backed Problem Solving</div>
+      </div>
+    </div>
+    <div class="skill-card reveal">
       <span class="skill-icon">📡</span>
       <h3 class="skill-name">Digital Marketing</h3>
       <div class="skill-items">
@@ -935,7 +1037,7 @@
     </div>
     <div class="skill-card reveal">
       <span class="skill-icon">📊</span>
-      <h3 class="skill-name">Analytics & Tools</h3>
+      <h3 class="skill-name">Marketing & Tools</h3>
       <div class="skill-items">
         <div class="skill-item">Microsoft Excel</div>
         <div class="skill-item">Tableau</div>
@@ -946,10 +1048,21 @@
       </div>
     </div>
     <div class="skill-card reveal">
-      <span class="skill-icon">⚡</span>
-      <h3 class="skill-name">Technical Edge</h3>
+      <span class="skill-icon">📈</span>
+      <h3 class="skill-name">Finance & Business</h3>
       <div class="skill-items">
-        <div class="skill-item">SQL</div>
+        <div class="skill-item">Accounting & Finance</div>
+        <div class="skill-item">Financial Performance Research</div>
+        <div class="skill-item">Campaign Budget Planning</div>
+        <div class="skill-item">KPI & ROAS Targets</div>
+        <div class="skill-item">Competitor Benchmarking</div>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-icon">⚡</span>
+      <h3 class="skill-name">Design & Research</h3>
+      <div class="skill-items">
+        <div class="skill-item">Figma</div>
         <div class="skill-item">HTML / CSS</div>
         <div class="skill-item">UI/UX Research</div>
         <div class="skill-item">Wireframing</div>
@@ -971,13 +1084,13 @@
   <div class="about-grid">
     <div>
       <p class="about-text reveal">
-        I'm a <strong>B.Tech CSE student at Nirma University</strong> who accidentally became obsessed with marketing. The obsession made sense eventually — great marketing is just <em>systems thinking with a human layer on top</em>, and that's exactly what CS teaches you.
+        I'm a <strong>B.Tech CSE student at Nirma University</strong> interested in software, FinTech and digital growth. My projects range from payment reconciliation and issue tracking to fleet dashboards and marketing strategy.
       </p>
       <p class="about-text reveal">
-        My edge is that I can <strong>build the strategy and talk to the engineers</strong> implementing it. I've designed full-funnel campaigns, SEO systems, and performance marketing frameworks — and I can communicate in both SQL and storytelling.
+        I enjoy connecting technical implementation with business context: building interfaces and APIs, analyzing data, and turning research into clear product or campaign decisions.
       </p>
       <p class="about-text reveal">
-        Currently looking for a <strong>summer internship</strong> where I can take real ownership, work with real budgets, and build something that actually ships.
+        I'm open to <strong>software, FinTech, product and analytics opportunities</strong> where I can contribute across code, data and user experience.
       </p>
     </div>
     <div class="edu-card reveal">
@@ -985,11 +1098,11 @@
       <div class="edu-uni">Nirma University · Ahmedabad · 2023 – Present</div>
       <div class="edu-nums">
         <div>
-          <div class="edu-num-v">8.67</div>
+          <div class="edu-num-v">8.64</div>
           <div class="edu-num-l">GPA</div>
         </div>
         <div>
-          <div class="edu-num-v">97.5%</div>
+          <div class="edu-num-v">97.49</div>
           <div class="edu-num-l">JEE Mains Percentile</div>
         </div>
       </div>
@@ -1033,7 +1146,7 @@
 <div id="contact-section" id="contact">
   <p class="contact-eyebrow reveal">04 — Let's Connect</p>
   <h2 class="contact-headline reveal">Let's build<br><span>something real.</span></h2>
-  <p class="contact-sub reveal">Open to summer internships in digital marketing, growth & brand strategy.</p>
+  <p class="contact-sub reveal">Open to software, FinTech, product, analytics and digital growth opportunities.</p>
   <div class="contact-links reveal">
     <a href="mailto:parshvasanghavi2005@gmail.com" class="contact-link">
       <span class="dot"></span>
@@ -1043,9 +1156,13 @@
       <span class="dot"></span>
       +91 63549 99839
     </a>
-    <a href="https://linkedin.com" target="_blank" class="contact-link">
+    <a href="https://www.linkedin.com/in/parshvasanghavi2005" target="_blank" rel="noopener noreferrer" class="contact-link">
       <span class="dot"></span>
       LinkedIn
+    </a>
+    <a href="https://github.com/parshvasanghavi2005" target="_blank" rel="noopener noreferrer" class="contact-link">
+      <span class="dot"></span>
+      GitHub
     </a>
   </div>
 </div>
